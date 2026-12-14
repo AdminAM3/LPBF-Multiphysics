@@ -19,7 +19,7 @@ Laser Powder Bed Fusion (LPBF) involves strongly coupled physical phenomena that
 |-|-|
 |`OpenFoamSolver\_abs\_corr/`|OpenFOAM solver source code, developed from laserbeamFoam, including thermal-fluid dynamics, phase change, laser ray tracing, vaporization and powder-specific physical models.|
 |`Powder\_Geo/`|MATLAB scripts for particle size distribution, particle geometry processing and non-binary VOF initialization. Example particle coordinates and radii are provided in `LIGGGHTS/LongPowderBed.csv`.|
-|`case2/`|Example Ti-6Al-4V bare-plate laser scanning case, including material properties, initial and boundary conditions, mesh generation dictionaries and numerical settings.|
+|`case/`|Example Ti-6Al-4V bare-plate laser scanning case, including material properties, initial and boundary conditions, mesh generation dictionaries and numerical settings.|
 
 ## Software requirements
 
