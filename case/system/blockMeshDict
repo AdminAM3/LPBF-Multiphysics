@@ -1,0 +1,113 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  3.10                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+convertToMeters 0.001;
+
+vertices
+(
+
+
+    (-0.22 0 -0.15) // Vertex 0, bottom left, front
+    ( 0.22 0 -0.15) // Vertex 1, bottom right, front
+    ( 0.22  0.6 -0.15) // Vertex 2, bottom right, back
+    (-0.22  0.6 -0.15) // Vertex 3, bottom left, back
+    (-0.22 0  1.05) // Vertex 4, top left, front
+    ( 0.22 0  1.05) // Vertex 5, top right, front
+    ( 0.22  0.6  1.05) // Vertex 6, top right, back
+    (-0.22  0.6  1.05) // Vertex 7, top left, back
+
+
+
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (22 30 60) 
+    simpleGrading
+    (
+        // x direction expansion ratio
+        (1 1 1)
+        
+        // y direction expansion ratio
+        (1 1 1)
+
+        // z direction expansion ratio
+        (1 1 1)
+        
+        
+    )
+);
+
+edges
+(
+);
+
+boundary
+(
+
+    lowerWall
+    {
+        type wall;
+        faces
+        (
+            (3 7 6 2)
+
+        );
+    }
+
+    atmosphere
+    {
+        type patch;
+        faces
+        (
+            (1 5 4 0)
+        );
+    }
+    rightWall
+    {
+        type patch;
+        faces
+        (
+            (1 2 6 5)
+        
+        );
+    }
+    leftWall
+    {
+        type patch;
+        faces
+        (
+            (0 4 7 3)
+        );
+    }
+    frontAndBack
+    {
+        type patch;
+        faces
+        (
+            (0 3 2 1)
+            (5 6 7 4)
+        );
+    }
+);
+
+mergePatchPairs
+(
+
+
+);
+
+// ************************************************************************* //

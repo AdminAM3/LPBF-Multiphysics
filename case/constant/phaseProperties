@@ -1,0 +1,59 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  10
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      phaseProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+phases          (metal gas);
+
+sigma 
+{
+    type    temperatureDependent;
+    
+    sigma 
+    {
+        type            polynomial;
+        coeffs          ((0 2.114) (1 -2.4e-4));
+        min             1933;
+        max             3920;
+        outOfBounds     clamp;
+    };
+}
+
+poly_dsigmadT   (-2.4e-4 0 0 0 0 0 0 0);
+
+
+
+RecoilPressurePoly (4133.34520999000 630.453020740691 -0.370219428648367 5.70599586176424e-05 0 0 0 0);
+
+p0		100000.0;
+Rp    0.54;
+Tvap 3560;
+TL 2779.238;
+TH 3565.337;
+Mm 4.7867e-2;
+LatentHeatVap 9.092e6;
+h_c 60;
+Emissivity_m 0.1;
+y_substrate 0.000200;
+polymix (0 1 0 0 0 0 0 0);
+polykappa_powder   (2.77 0.01327 0 0 0 0 0 0);
+
+Tvap_2 2773;
+LatentHeatVap_2 1.0786e+07;
+Mm_2 2.698e-2;
+f_element_1 0.8854;
+a_vap_1 0.000291;
+b_vap_1 -0.714715;
+R_vap 800;
+// ************************************************************************* //

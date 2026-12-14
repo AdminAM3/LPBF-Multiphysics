@@ -1,0 +1,54 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  6
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      LaserProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+V_incident	(0 1 0);//(0 1 0);//NORMALISED IN CODE
+
+
+//The heat source travels along the positive z-axis at a velocity v and is offset initially by distance bg and lg in the x-axis and z-axis, respectively.
+
+HS_a 0.0000475; //radius
+HS_bg 0.0;//20
+HS_velocity 0.6;//6.0;
+HS_lg 0.00005;
+HS_Q 208.0;// power
+
+
+
+
+
+Radius_Flavour	2.0; // 2 means radius 1/e^2
+
+N_sub_divisions 1;
+
+useLocalSearch    true;//false;
+
+PowderSim true;
+
+laserStopTime 1;
+
+xyzMin  (-2.2e-4 0 -1.5e-4);
+xyzMax  (2.2e-4 8e-4 10.5e-4);
+
+
+
+absorptivityCoeffs0_30 (0.3006 0.0026665);
+absorptivityCoeffs30_75 (0.2355 0.28988 -0.43611 0.23877);
+absorptivityCoeffs75_90 (7903.40634 -28575.149 41326.0041 -29883.9186 10805.8501 -1563.15306);
+
+T_enhance_flag true;
+abs_T_enhance_Coeffs (0.6816 0.0009616 0.307 -8.26e-07 -0.0001342 -1.365 3.955e-10 5.748e-08 0.0003688 2.022 -9.287e-14 -4.838e-11 7.941e-08 -0.0005185 -1.111 8.336e-18 1.082e-14 -2.554e-11 3.914e-08 9.547e-05 0.2141);
+
+pVap_total_max 1.5e-8;
